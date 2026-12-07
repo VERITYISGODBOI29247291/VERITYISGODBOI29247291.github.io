@@ -3,159 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#190b0b">
-  <title>Ember Pong — Lava League</title>
+  <title>Pong</title>
   <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#160b09;color:#fff0d6}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at 50% 100%,#6e190d 0,transparent 58%),linear-gradient(145deg,#100909,#28100b 58%,#120909)}
-    .page{width:min(100%,1000px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.back{color:#ffd2a1;text-decoration:none;font-weight:700}.back:hover{color:#fff}
-    h1{margin:0;text-align:center;font-size:clamp(2rem,7vw,4rem);line-height:1;letter-spacing:-.06em;text-transform:uppercase;text-shadow:0 0 26px #ff4d1f99}h1 span{color:#ffd36b}.subtitle{text-align:center;color:#e7bca0;margin:10px 0 22px}
-    .panel{padding:clamp(12px,3vw,26px);border:1px solid #ff8a4c66;border-radius:22px;background:#220e0bf2;box-shadow:0 20px 70px #0009}.toolbar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-    button{font:inherit;cursor:pointer}.mode,.start{min-height:44px;padding:9px 16px;border:1px solid #ffb06477;border-radius:999px;color:#fff0d6;background:#341610;font-weight:800}.mode[aria-pressed=true]{color:#24100a;border-color:#ffd36b;background:linear-gradient(135deg,#ffd36b,#ff783b)}.start{color:#261008;border:0;background:linear-gradient(135deg,#ffe28a,#ff783b);box-shadow:0 5px 20px #ff642f55}.mode:hover,.start:hover{filter:brightness(1.12);transform:translateY(-1px)}
-    .scores{display:flex;align-items:center;justify-content:center;gap:clamp(24px,8vw,90px);margin:10px 0 14px;text-align:center}.score{min-width:88px}.score strong{display:block;color:#ffd36b;font-size:clamp(2rem,7vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}.score span{display:block;margin-top:5px;color:#edc9a9;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.vs{color:#ff7447;font-weight:900}
-    .court{overflow:hidden;width:100%;border:2px solid #ff9a4f99;border-radius:12px;background:#120a09;box-shadow:0 0 34px #f54b2030}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.status{min-height:1.5em;margin:12px 0 0;text-align:center;color:#ffd8ad;font-weight:700}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;color:#e3b99b;font-size:.9rem;text-align:center;margin-top:9px}kbd{padding:2px 7px;border:1px solid #ffb06466;border-radius:5px;color:#fff0d6;background:#3a1a12;font:700 .82rem ui-monospace,monospace}
-    @media(max-width:520px){body{padding:12px 8px}.panel{padding:10px 7px}.mode,.start{padding:8px 11px;font-size:.88rem}.score{min-width:70px}}
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; color: #fff; background: #171717; font-family: Arial, sans-serif; }
+    main { width: min(900px, 100%); text-align: center; }
+    h1 { margin: 0 0 8px; }
+    p { color: #ddd; }
+    .controls { display: flex; justify-content: center; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+    button { padding: 10px 20px; border: 0; border-radius: 6px; color: #171717; background: #ffd166; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    button:hover { background: #ffe29a; }
+    #score { min-width: 120px; font-size: 1.4rem; font-weight: bold; }
+    canvas { display: block; width: 100%; height: auto; border: 3px solid #eee; background: #090909; }
+    .help { margin-top: 12px; font-size: .95rem; }
+    a { color: #ffd166; }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header><a class="back" href="index.html">← Back to the ocean</a><span aria-hidden="true">🌋</span></header>
-    <h1>Ember <span>Pong</span></h1>
-    <p class="subtitle">A molten match in the heart of the volcano. First to 7 wins!</p>
-    <section class="panel" aria-label="Volcano Pong game">
-      <div class="toolbar" aria-label="Game mode">
-        <button class="mode" id="aiMode" type="button" aria-pressed="true">🤖 Play vs AI</button>
-        <button class="mode" id="twoMode" type="button" aria-pressed="false">🔥 Two players</button>
-        <button class="start" id="startButton" type="button">Start game</button>
-      </div>
-      <div class="scores" aria-live="polite">
-        <div class="score"><strong id="score1">0</strong><span>Player 1 · W / S</span></div><span class="vs">VS</span>
-        <div class="score"><strong id="score2">0</strong><span id="player2Label">AI</span></div>
-      </div>
-      <div class="court"><canvas id="game" width="960" height="540" aria-label="Pong court with paddles and ball"></canvas></div>
-      <p class="status" id="status" role="status" aria-live="polite">Choose a mode, then click Start game.</p>
-      <div class="controls"><span>Player 1: <kbd>W</kbd> / <kbd>S</kbd></span><span id="player2Controls">AI paddle moves automatically</span><span>Pause/resume: <kbd>Space</kbd></span></div>
-    </section>
+  <main>
+    <h1>Pong</h1>
+    <p>Two-player classic. First to 5 points wins.</p>
+    <div class="controls">
+      <button id="start" type="button">Start game</button>
+      <span id="score" aria-live="polite">0 : 0</span>
+      <a href="index.html">Back to home</a>
+    </div>
+    <canvas id="game" width="800" height="450" aria-label="Pong game court"></canvas>
+    <p class="help">Left paddle: <b>W</b> / <b>S</b> &nbsp; · &nbsp; Right paddle: <b>↑</b> / <b>↓</b></p>
+    <p id="message" aria-live="polite">Click Start game to play.</p>
   </main>
-<script>
-(() => {
-  'use strict';
-  const canvas=document.getElementById('game');
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height,PADDLE_W=16,PADDLE_H=110,MAX_SCORE=7;
-  const player1={x:44,y:(H-PADDLE_H)/2,score:0};
-  const player2={x:W-60,y:(H-PADDLE_H)/2,score:0};
-  const ball={x:W/2,y:H/2,r:11,vx:0,vy:0,speed:390};
-  const keys=new Set();
-  let mode='ai',running=false,paused=false,finished=false,lastTime=0;
-  const status=document.getElementById('status');
-  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  <script>
+    (() => {
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const startButton = document.getElementById('start');
+      const scoreDisplay = document.getElementById('score');
+      const message = document.getElementById('message');
+      const width = canvas.width;
+      const height = canvas.height;
+      const paddleWidth = 12;
+      const paddleHeight = 85;
+      const paddleSpeed = 360;
+      const left = { x: 28, y: (height - paddleHeight) / 2, score: 0 };
+      const right = { x: width - 28 - paddleWidth, y: (height - paddleHeight) / 2, score: 0 };
+      const ball = { x: width / 2, y: height / 2, radius: 8, vx: 0, vy: 0, speed: 300 };
+      const keys = new Set();
+      let playing = false;
+      let previousTime = 0;
+      let winner = '';
 
-  function drawPaddle(p,color){
-    ctx.save();ctx.shadowColor=color;ctx.shadowBlur=18;
-    const gradient=ctx.createLinearGradient(p.x,0,p.x+PADDLE_W,0);
-    gradient.addColorStop(0,color);gradient.addColorStop(1,'#fff0bd');
-    ctx.fillStyle=gradient;
-    // Use fillRect for broad browser compatibility.
-    ctx.fillRect(p.x,p.y,PADDLE_W,PADDLE_H);
-    ctx.restore();
-  }
-  function draw(){
-    const bg=ctx.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,'#170c0b');bg.addColorStop(.58,'#28100c');bg.addColorStop(1,'#48170c');
-    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-    // Volcano peaks in the background.
-    ctx.fillStyle='#100a09';ctx.beginPath();
-    ctx.moveTo(0,165);ctx.lineTo(130,118);ctx.lineTo(215,151);ctx.lineTo(355,58);ctx.lineTo(470,145);
-    ctx.lineTo(590,82);ctx.lineTo(720,154);ctx.lineTo(850,95);ctx.lineTo(W,140);ctx.lineTo(W,0);ctx.lineTo(0,0);ctx.closePath();ctx.fill();
-    const lava=ctx.createLinearGradient(0,H-80,0,H);lava.addColorStop(0,'rgba(255,76,25,0)');lava.addColorStop(1,'rgba(255,76,25,.35)');ctx.fillStyle=lava;ctx.fillRect(0,H-80,W,80);
-    ctx.save();ctx.setLineDash([12,15]);ctx.strokeStyle='rgba(255,190,115,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2,24);ctx.lineTo(W/2,H-24);ctx.stroke();ctx.restore();
-    drawPaddle(player1,'#ffb04e');drawPaddle(player2,'#ff6840');
-    ctx.save();ctx.shadowColor='#fff0a0';ctx.shadowBlur=28;ctx.fillStyle='#fff4c8';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.restore();
-    if(!running||paused||finished){
-      ctx.fillStyle='rgba(10,6,5,.72)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillStyle='#ffe0a2';ctx.shadowColor='#ff642f';ctx.shadowBlur=20;ctx.font='900 38px system-ui';
-      const message=finished?(player1.score>=MAX_SCORE?'PLAYER 1 WINS!':mode==='ai'?'AI WINS!':'PLAYER 2 WINS!'):paused?'PAUSED':'READY?';
-      ctx.fillText(message,W/2,H/2-12);ctx.shadowBlur=0;ctx.fillStyle='#fff0d6';ctx.font='600 19px system-ui';
-      ctx.fillText(finished?'Click Start game for a rematch':paused?'Press Space to resume':'Click Start game to play',W/2,H/2+34);
-    }
-  }
-  function serve(direction){
-    ball.x=W/2;ball.y=H/2;ball.speed=390;
-    const angle=(Math.random()-.5)*.62;
-    ball.vx=Math.cos(angle)*ball.speed*direction;ball.vy=Math.sin(angle)*ball.speed;
-  }
-  function startGame(){
-    player1.score=0;player2.score=0;player1.y=player2.y=(H-PADDLE_H)/2;
-    document.getElementById('score1').textContent='0';document.getElementById('score2').textContent='0';
-    finished=false;paused=false;running=true;serve(Math.random()<.5?-1:1);
-    status.textContent=mode==='ai'?'Game on! Move with W/S; the AI paddle moves automatically.':'Game on! Player 1 uses W/S; Player 2 uses the arrow keys.';
-    lastTime=performance.now();
-  }
-  function chooseMode(next){
-    mode=next;
-    document.getElementById('aiMode').setAttribute('aria-pressed',String(mode==='ai'));
-    document.getElementById('twoMode').setAttribute('aria-pressed',String(mode==='two'));
-    document.getElementById('player2Label').textContent=mode==='ai'?'AI':'Player 2 · Arrows';
-    document.getElementById('player2Controls').innerHTML=mode==='ai'?'AI paddle moves automatically':'Player 2: <kbd>↑</kbd> / <kbd>↓</kbd>';
-    if(!running)status.textContent='Mode selected. Click Start game when ready.';
-    else status.textContent=mode==='ai'?'AI mode selected.':'Two-player mode selected.';
-    draw();
-  }
-  document.getElementById('aiMode').addEventListener('click',()=>chooseMode('ai'));
-  document.getElementById('twoMode').addEventListener('click',()=>chooseMode('two'));
-  document.getElementById('startButton').addEventListener('click',startGame);
-  window.addEventListener('keydown',event=>{
-    const key=event.key.toLowerCase();
-    if(key==='arrowup'||key==='arrowdown'||key===' ')event.preventDefault();
-    keys.add(key);
-    if(key===' '&&running&&!finished){paused=!paused;status.textContent=paused?'Paused. Press Space to resume.':'Game resumed.';lastTime=performance.now();draw();}
-  });
-  window.addEventListener('keyup',event=>keys.delete(event.key.toLowerCase()));
-  window.addEventListener('blur',()=>keys.clear());
+      function draw() {
+        ctx.fillStyle = '#090909';
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#777';
+        ctx.setLineDash([10, 12]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(width / 2, 0);
+        ctx.lineTo(width / 2, height);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-  function bounceFrom(p,direction){
-    const offset=clamp((ball.y-(p.y+PADDLE_H/2))/(PADDLE_H/2),-1,1);
-    const angle=offset*1.05;
-    ball.speed=Math.min(ball.speed+24,720);
-    ball.vx=Math.cos(angle)*ball.speed*direction;
-    ball.vy=Math.sin(angle)*ball.speed;
-  }
-  function point(direction){
-    if(player1.score>=MAX_SCORE||player2.score>=MAX_SCORE){
-      finished=true;running=false;
-      status.textContent=player1.score>=MAX_SCORE?'Player 1 wins the Lava League!':mode==='ai'?'The AI wins this round!':'Player 2 wins the Lava League!';
-      return;
-    }
-    status.textContent=direction===1?'Point for the right side!':'Point for Player 1!';
-    serve(direction);
-  }
-  function update(dt){
-    if(!running||paused||finished)return;
-    const leftDirection=(keys.has('w')?-1:0)+(keys.has('s')?1:0);
-    player1.y=clamp(player1.y+leftDirection*460*dt,12,H-PADDLE_H-12);
-    if(mode==='two'){
-      const rightDirection=(keys.has('arrowup')?-1:0)+(keys.has('arrowdown')?1:0);
-      player2.y=clamp(player2.y+rightDirection*460*dt,12,H-PADDLE_H-12);
-    }else{
-      // AI moves toward the ball, limited to a fair reaction speed.
-      const difference=(ball.y-PADDLE_H/2)-player2.y;
-      player2.y+=Math.sign(difference)*Math.min(Math.abs(difference),350*dt);
-      player2.y=clamp(player2.y,12,H-PADDLE_H-12);
-    }
-    ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
-    if(ball.y-ball.r<=8){ball.y=8+ball.r;ball.vy=Math.abs(ball.vy);}
-    if(ball.y+ball.r>=H-8){ball.y=H-8-ball.r;ball.vy=-Math.abs(ball.vy);}
-    // Circle-to-rectangle paddle collisions, with a new outgoing angle at each hit.
-    if(ball.vx<0&&ball.x-ball.r<=player1.x+PADDLE_W&&ball.x+ball.r>=player1.x&&ball.y+ball.r>=player1.y&&ball.y-ball.r<=player1.y+PADDLE_H){ball.x=player1.x+PADDLE_W+ball.r;bounceFrom(player1,1);}
-    if(ball.vx>0&&ball.x+ball.r>=player2.x&&ball.x-ball.r<=player2.x+PADDLE_W&&ball.y+ball.r>=player2.y&&ball.y-ball.r<=player2.y+PADDLE_H){ball.x=player2.x-ball.r;bounceFrom(player2,-1);}
-    if(ball.x+ball.r<0){player2.score++;document.getElementById('score2').textContent=player2.score;point(1);}
-    else if(ball.x-ball.r>W){player1.score++;document.getElementById('score1').textContent=player1.score;point(-1);}
-  }
-  function frame(now){const dt=Math.min((now-lastTime)/1000,.033);lastTime=now;update(dt);draw();requestAnimationFrame(frame);}
-  // Show the court and both paddles immediately. Gameplay starts only on button click.
-  draw();lastTime=performance.now();requestAnimationFrame(frame);
-})();
-</script>
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(left.x, left.y, paddleWidth, paddleHeight);
+        ctx.fillRect(right.x, right.y, paddleWidth, paddleHeight);
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!playing) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 28px Arial';
+          ctx.fillText(winner || 'PONG', width / 2, height / 2 - 8);
+          ctx.font = '18px Arial';
+          ctx.fillText(winner ? 'Click Start game to play again' : 'Click Start game to begin', width / 2, height / 2 + 26);
+        }
+      }
+
+      function serve(direction) {
+        ball.x = width / 2;
+        ball.y = height / 2;
+        ball.speed = 300;
+        const angle = (Math.random() * 0.8) - 0.4;
+        ball.vx = Math.cos(angle) * ball.speed * direction;
+        ball.vy = Math.sin(angle) * ball.speed;
+      }
+
+      function startGame() {
+        left.score = 0;
+        right.score = 0;
+        left.y = right.y = (height - paddleHeight) / 2;
+        scoreDisplay.textContent = '0 : 0';
+        winner = '';
+        playing = true;
+        serve(Math.random() < 0.5 ? -1 : 1);
+        message.textContent = 'Game on! Use your keys to move the paddles.';
+        previousTime = performance.now();
+        draw();
+      }
+
+      function scorePoint(player, direction) {
+        player.score += 1;
+        scoreDisplay.textContent = `${left.score} : ${right.score}`;
+        if (player.score >= 5) {
+          winner = player === left ? 'Left player wins!' : 'Right player wins!';
+          message.textContent = winner;
+          playing = false;
+        } else {
+          serve(direction);
+        }
+      }
+
+      function movePaddle(paddle, direction, delta) {
+        paddle.y = Math.max(0, Math.min(height - paddleHeight, paddle.y + direction * paddleSpeed * delta));
+      }
+
+      function update(delta) {
+        if (!playing) return;
+
+        const leftDirection = (keys.has('s') ? 1 : 0) - (keys.has('w') ? 1 : 0);
+        const rightDirection = (keys.has('arrowdown') ? 1 : 0) - (keys.has('arrowup') ? 1 : 0);
+        movePaddle(left, leftDirection, delta);
+        movePaddle(right, rightDirection, delta);
+
+        ball.x += ball.vx * delta;
+        ball.y += ball.vy * delta;
+
+        if (ball.y - ball.radius <= 0) {
+          ball.y = ball.radius;
+          ball.vy = Math.abs(ball.vy);
+        } else if (ball.y + ball.radius >= height) {
+          ball.y = height - ball.radius;
+          ball.vy = -Math.abs(ball.vy);
+        }
+
+        if (ball.vx < 0 && ball.x - ball.radius <= left.x + paddleWidth && ball.x > left.x && ball.y + ball.radius >= left.y && ball.y - ball.radius <= left.y + paddleHeight) {
+          ball.x = left.x + paddleWidth + ball.radius;
+          bounce(left, 1);
+        } else if (ball.vx > 0 && ball.x + ball.radius >= right.x && ball.x < right.x + paddleWidth && ball.y + ball.radius >= right.y && ball.y - ball.radius <= right.y + paddleHeight) {
+          ball.x = right.x - ball.radius;
+          bounce(right, -1);
+        }
+
+        if (ball.x + ball.radius < 0) scorePoint(right, 1);
+        else if (ball.x - ball.radius > width) scorePoint(left, -1);
+      }
+
+      function bounce(paddle, direction) {
+        const relativeHit = (ball.y - (paddle.y + paddleHeight / 2)) / (paddleHeight / 2);
+        const angle = Math.max(-1, Math.min(1, relativeHit)) * 0.9;
+        ball.speed = Math.min(ball.speed + 18, 600);
+        ball.vx = Math.cos(angle) * ball.speed * direction;
+        ball.vy = Math.sin(angle) * ball.speed;
+      }
+
+      function frame(time) {
+        const delta = Math.min((time - previousTime) / 1000, 0.03);
+        previousTime = time;
+        update(delta);
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('keydown', (event) => {
+        const key = event.key.toLowerCase();
+        if (['arrowup', 'arrowdown'].includes(key)) event.preventDefault();
+        keys.add(key);
+      });
+      window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
+      window.addEventListener('blur', () => keys.clear());
+      startButton.addEventListener('click', startGame);
+
+      draw();
+      previousTime = performance.now();
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>

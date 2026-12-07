@@ -7,36 +7,16 @@
   <meta name="description" content="Play Ember Pong: a fiery volcano-themed arcade game against the AI or a friend.">
   <title>Ember Pong — Lava League</title>
   <style>
-    :root { color-scheme: dark; --lava:#ff642f; --gold:#ffd36b; --ink:#190b0b; --cream:#fff0d6; }
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; padding:24px; color:var(--cream); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(ellipse at 50% 100%,#6e190d 0,transparent 55%),linear-gradient(145deg,#100909,#28100b 58%,#120909); }
-    a { color:inherit; }
-    .page { width:min(100%,1000px); margin:auto; }
-    header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 24px; }
-    .back { color:#ffd2a1; font-weight:700; text-decoration:none; }
-    .back:hover { color:white; }
-    h1 { margin:0; text-align:center; font-size:clamp(2rem,6vw,4rem); line-height:1; letter-spacing:-.06em; text-transform:uppercase; text-shadow:0 0 26px #ff4d1f99; }
-    h1 span { color:var(--gold); }
-    .subtitle { margin:10px 0 22px; text-align:center; color:#e7bca0; }
-    .panel { padding:clamp(14px,3vw,26px); border:1px solid #ff8a4c55; border-radius:22px; background:#220e0bd9; box-shadow:0 20px 70px #0008,inset 0 1px #ffcf6b18; }
-    .toolbar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-    button { font:inherit; }
-    .mode, .action { min-height:44px; padding:9px 16px; border:1px solid #ffb06466; border-radius:999px; color:var(--cream); background:#341610; font-weight:800; cursor:pointer; transition:.18s ease; }
-    .mode:hover,.action:hover { transform:translateY(-2px); border-color:var(--gold); }
-    .mode[aria-pressed="true"] { color:#24100a; border-color:var(--gold); background:linear-gradient(135deg,#ffd36b,#ff783b); }
-    .action { color:#261008; border:0; background:linear-gradient(135deg,#ffd36b,#ff783b); }
-    .scoreboard { display:flex; align-items:center; justify-content:center; gap:clamp(24px,8vw,90px); margin:10px 0 14px; text-align:center; }
-    .score { min-width:90px; }
-    .score strong { display:block; font-size:clamp(2rem,7vw,3.4rem); line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
-    .score span { display:block; margin-top:5px; color:#edc9a9; font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-    .versus { color:#ff7447; font-weight:900; }
-    .game-wrap { position:relative; overflow:hidden; border:1px solid #ff9a4f77; border-radius:14px; background:#120a09; box-shadow:0 0 36px #f54b2024; }
-    canvas { display:block; width:100%; aspect-ratio:16/9; touch-action:none; }
-    .status { min-height:28px; margin:14px 0 0; color:#ffd8ad; text-align:center; font-weight:700; }
-    .help { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; margin:10px 0 0; color:#d5ad91; font-size:.9rem; text-align:center; }
-    kbd { display:inline-block; padding:2px 7px; border:1px solid #ffb06455; border-radius:6px; color:#fff0d6; background:#3a1a12; font:700 .8rem ui-monospace,monospace; }
-    @media(max-width:560px) { body{padding:16px 10px}.panel{padding:12px 9px}.mode,.action{padding:8px 12px;font-size:.9rem}.score{min-width:72px} }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;transition:none!important} }
+    :root{color-scheme:dark;--gold:#ffd36b;--cream:#fff0d6}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:24px;color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 100%,#6e190d 0,transparent 55%),linear-gradient(145deg,#100909,#28100b 58%,#120909)}
+    a{color:inherit}.page{width:min(100%,1000px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 24px}.back{color:#ffd2a1;font-weight:700;text-decoration:none}.back:hover{color:white}
+    h1{margin:0;text-align:center;font-size:clamp(2rem,6vw,4rem);line-height:1;letter-spacing:-.06em;text-transform:uppercase;text-shadow:0 0 26px #ff4d1f99}h1 span{color:var(--gold)}.subtitle{margin:10px 0 22px;text-align:center;color:#e7bca0}
+    .panel{padding:clamp(14px,3vw,26px);border:1px solid #ff8a4c55;border-radius:22px;background:#220e0bd9;box-shadow:0 20px 70px #0008,inset 0 1px #ffcf6b18}.toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}button{font:inherit}
+    .mode,.action{min-height:44px;padding:9px 16px;border:1px solid #ffb06466;border-radius:999px;color:var(--cream);background:#341610;font-weight:800;cursor:pointer;transition:.18s ease}.mode:hover,.action:hover{transform:translateY(-2px);border-color:var(--gold)}.mode[aria-pressed="true"]{color:#24100a;border-color:var(--gold);background:linear-gradient(135deg,#ffd36b,#ff783b)}.action{color:#261008;border:0;background:linear-gradient(135deg,#ffd36b,#ff783b)}
+    .scoreboard{display:flex;align-items:center;justify-content:center;gap:clamp(24px,8vw,90px);margin:10px 0 14px;text-align:center}.score{min-width:90px}.score strong{display:block;font-size:clamp(2rem,7vw,3.4rem);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}.score span{display:block;margin-top:5px;color:#edc9a9;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.versus{color:#ff7447;font-weight:900}
+    .game-wrap{position:relative;overflow:hidden;border:1px solid #ff9a4f77;border-radius:14px;background:#120a09;box-shadow:0 0 36px #f54b2024}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.status{min-height:28px;margin:14px 0 0;color:#ffd8ad;text-align:center;font-weight:700}.help{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;color:#d5ad91;font-size:.9rem;text-align:center}kbd{display:inline-block;padding:2px 7px;border:1px solid #ffb06455;border-radius:6px;color:#fff0d6;background:#3a1a12;font:700 .8rem ui-monospace,monospace}
+    @media(max-width:560px){body{padding:16px 10px}.panel{padding:12px 9px}.mode,.action{padding:8px 12px;font-size:.9rem}.score{min-width:72px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -51,13 +31,12 @@
         <button class="action" id="start-button" type="button">Start game</button>
       </div>
       <div class="scoreboard" aria-live="polite">
-        <div class="score"><strong id="left-score">0</strong><span>Player 1 · WASD</span></div>
-        <span class="versus">VS</span>
-        <div class="score"><strong id="right-score">0</strong><span id="right-label">AI · Arrows</span></div>
+        <div class="score"><strong id="left-score">0</strong><span>Player 1 · W/S</span></div><span class="versus">VS</span>
+        <div class="score"><strong id="right-score">0</strong><span id="right-label">AI</span></div>
       </div>
-      <div class="game-wrap"><canvas id="game" width="960" height="540" aria-label="Pong court. Player one uses W and S; player two uses the up and down arrow keys."></canvas></div>
-      <p class="status" id="status" role="status" aria-live="polite">Choose a mode, then press Start game.</p>
-      <div class="help"><span>Player 1: <kbd>W</kbd> / <kbd>S</kbd></span><span id="right-help">Player 2: <kbd>↑</kbd> / <kbd>↓</kbd></span><span>Press <kbd>Space</kbd> to pause or resume</span></div>
+      <div class="game-wrap"><canvas id="game" width="960" height="540" aria-label="Volcano Pong game. Player one uses W and S. Player two uses the up and down arrow keys."></canvas></div>
+      <p class="status" id="status" role="status" aria-live="polite">Choose a mode, then click Start game.</p>
+      <div class="help"><span>Player 1: <kbd>W</kbd> / <kbd>S</kbd></span><span id="right-help">AI paddle moves automatically</span><span>Press <kbd>Space</kbd> to pause or resume</span></div>
     </section>
   </main>
 <script>
@@ -67,107 +46,117 @@
   const W = canvas.width, H = canvas.height;
   const paddle = { w: 14, h: 104, speed: 440 };
   const left = { x: 38, y: H / 2 - paddle.h / 2, score: 0 };
-  const right = { x: W - 38 - paddle.w, y: H / 2 - paddle.h / 2, score: 0 };
+  const right = { x: W - 52, y: H / 2 - paddle.h / 2, score: 0 };
   const ball = { x: W / 2, y: H / 2, r: 10, vx: 0, vy: 0, speed: 390 };
   const keys = new Set();
   let mode = 'ai', running = false, paused = false, finished = false, lastTime = 0;
   const status = document.getElementById('status');
   const leftScore = document.getElementById('left-score');
   const rightScore = document.getElementById('right-score');
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
   function draw() {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#170c0b'); bg.addColorStop(.55, '#28100c'); bg.addColorStop(1, '#3b130b');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    // Glowing magma fissures and a distant volcanic silhouette.
-    ctx.fillStyle = '#100a09'; ctx.beginPath(); ctx.moveTo(0, 160); ctx.lineTo(120, 115); ctx.lineTo(205, 150); ctx.lineTo(350, 60); ctx.lineTo(470, 145); ctx.lineTo(590, 85); ctx.lineTo(715, 155); ctx.lineTo(840, 94); ctx.lineTo(W, 138); ctx.lineTo(W, 0); ctx.lineTo(0, 0); ctx.fill();
-    ctx.fillStyle = '#ff5b24'; ctx.globalAlpha = .15; ctx.fillRect(0, H - 72, W, 72); ctx.globalAlpha = 1;
-    ctx.save(); ctx.setLineDash([12, 16]); ctx.strokeStyle = '#ffb35a55'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W/2, 22); ctx.lineTo(W/2, H-22); ctx.stroke(); ctx.restore();
-    // Decorative lava seams
-    ctx.strokeStyle = '#ff5b2b30'; ctx.lineWidth = 3;
-    for (let i=0;i<5;i++) { const x=90+i*190; ctx.beginPath(); ctx.moveTo(x,H-38); ctx.lineTo(x+18,H-25); ctx.lineTo(x+8,H-10); ctx.stroke(); }
-    drawPaddle(left, '#ffb04e'); drawPaddle(right, '#ff6840');
-    ctx.save(); ctx.shadowColor = '#ffdf86'; ctx.shadowBlur = 28; ctx.fillStyle = '#fff1be'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
-    // Sparks around the ball
-    ctx.fillStyle = '#ff9a37';
-    for(let i=0;i<5;i++){ const a=(i*1.25)+performance.now()/800; ctx.beginPath(); ctx.arc(ball.x+Math.cos(a)*20,ball.y+Math.sin(a)*20,2.4,0,Math.PI*2);ctx.fill(); }
-    if (!running || paused || finished) {
-      ctx.fillStyle = '#100907aa'; ctx.fillRect(0,0,W,H);
-      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#ffe0a2'; ctx.shadowColor='#ff642f'; ctx.shadowBlur=22;
-      ctx.font='900 34px system-ui';
-      const message = finished ? (left.score >= 7 ? 'PLAYER 1 WINS!' : (mode === 'ai' ? 'THE AI WINS!' : 'PLAYER 2 WINS!')) : paused ? 'PAUSED' : 'READY?';
-      ctx.fillText(message,W/2,H/2-8); ctx.shadowBlur=0;
-      ctx.font='600 17px system-ui'; ctx.fillStyle='#f8c7a2';
-      ctx.fillText(finished ? 'Press Start game for a rematch' : paused ? 'Press Space to continue' : 'Press Start game to serve',W/2,H/2+34);
+    // Volcano silhouette and glowing lava at the foot of the court.
+    ctx.fillStyle = '#100a09'; ctx.beginPath();
+    ctx.moveTo(0,160); ctx.lineTo(120,115); ctx.lineTo(205,150); ctx.lineTo(350,60); ctx.lineTo(470,145);
+    ctx.lineTo(590,85); ctx.lineTo(715,155); ctx.lineTo(840,94); ctx.lineTo(W,138); ctx.lineTo(W,0); ctx.lineTo(0,0); ctx.fill();
+    const lava = ctx.createLinearGradient(0,H-90,0,H); lava.addColorStop(0,'#ff5b2400'); lava.addColorStop(1,'#ff5b2440');
+    ctx.fillStyle=lava; ctx.fillRect(0,H-90,W,90);
+    ctx.save(); ctx.setLineDash([12,16]); ctx.strokeStyle='#ffb35a66'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(W/2,22); ctx.lineTo(W/2,H-22); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle='#ff5b2b55'; ctx.lineWidth=3;
+    for(let i=0;i<5;i++){const x=90+i*190;ctx.beginPath();ctx.moveTo(x,H-38);ctx.lineTo(x+18,H-25);ctx.lineTo(x+8,H-10);ctx.stroke();}
+    drawPaddle(left,'#ffb04e'); drawPaddle(right,'#ff6840');
+    ctx.save(); ctx.shadowColor='#ffdf86'; ctx.shadowBlur=28; ctx.fillStyle='#fff1be';
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#ff9a37';
+    for(let i=0;i<5;i++){const a=i*1.25+performance.now()/800;ctx.beginPath();ctx.arc(ball.x+Math.cos(a)*20,ball.y+Math.sin(a)*20,2.4,0,Math.PI*2);ctx.fill();}
+    if(!running||paused||finished){
+      ctx.fillStyle='#100907aa';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe0a2';ctx.shadowColor='#ff642f';ctx.shadowBlur=22;ctx.font='900 34px system-ui';
+      const message=finished?(left.score>=7?'PLAYER 1 WINS!':mode==='ai'?'THE AI WINS!':'PLAYER 2 WINS!'):paused?'PAUSED':'READY?';
+      ctx.fillText(message,W/2,H/2-8);ctx.shadowBlur=0;ctx.font='600 17px system-ui';ctx.fillStyle='#f8c7a2';
+      ctx.fillText(finished?'Click Start game for a rematch':paused?'Press Space to continue':'Click Start game to serve',W/2,H/2+34);
     }
   }
-  function drawPaddle(p, color) {
-    ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=18;
-    const grad=ctx.createLinearGradient(p.x,0,p.x+paddle.w,0); grad.addColorStop(0,color); grad.addColorStop(1,'#fff0bd');
-    ctx.fillStyle=grad; ctx.beginPath(); ctx.roundRect(p.x,p.y,paddle.w,paddle.h,7); ctx.fill(); ctx.restore();
+  function drawPaddle(p,color){
+    ctx.save();ctx.shadowColor=color;ctx.shadowBlur=18;
+    const grad=ctx.createLinearGradient(p.x,0,p.x+paddle.w,0);grad.addColorStop(0,color);grad.addColorStop(1,'#fff0bd');
+    ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(p.x,p.y,paddle.w,paddle.h,7);ctx.fill();ctx.restore();
   }
-  function resetBall(direction) {
-    ball.x=W/2; ball.y=H/2; ball.speed=390;
-    const angle=(Math.random()*.7-.35);
-    ball.vx=Math.cos(angle)*ball.speed*direction; ball.vy=Math.sin(angle)*ball.speed;
+  function resetBall(direction){
+    ball.x=W/2;ball.y=H/2;ball.speed=390;
+    const angle=Math.random()*.7-.35;
+    ball.vx=Math.cos(angle)*ball.speed*direction;ball.vy=Math.sin(angle)*ball.speed;
   }
-  function resetGame() {
+  function startGame(){
     left.score=0;right.score=0;left.y=right.y=H/2-paddle.h/2;
     leftScore.textContent='0';rightScore.textContent='0';finished=false;paused=false;running=true;
-    resetBall(Math.random()<.5?-1:1);status.textContent='Game on! First to 7 takes the lava crown.';lastTime=performance.now();
+    resetBall(Math.random()<.5?-1:1);
+    status.textContent='Game on! Player 1 uses W/S.'+(mode==='ai'?' The AI paddle moves automatically.':' Player 2 uses the arrow keys.');
+    lastTime=performance.now();
   }
-  function setMode(next) {
-    mode=next; document.getElementById('ai-mode').setAttribute('aria-pressed',String(mode==='ai'));
+  function setMode(next){
+    mode=next;
+    document.getElementById('ai-mode').setAttribute('aria-pressed',String(mode==='ai'));
     document.getElementById('duel-mode').setAttribute('aria-pressed',String(mode==='duel'));
-    document.getElementById('right-label').textContent=mode==='ai'?'AI · Arrows':'Player 2 · Arrows';
-    document.getElementById('right-help').innerHTML=mode==='ai'?'AI plays automatically · Player uses <kbd>↑</kbd> / <kbd>↓</kbd>':'Player 2: <kbd>↑</kbd> / <kbd>↓</kbd>';
-    status.textContent=running?'Mode changed. Keep playing!':'Choose a mode, then press Start game.'; draw();
+    document.getElementById('right-label').textContent=mode==='ai'?'AI':'Player 2 · Arrows';
+    document.getElementById('right-help').innerHTML=mode==='ai'?'AI paddle moves automatically':'Player 2: <kbd>↑</kbd> / <kbd>↓</kbd>';
+    status.textContent=running?'Mode changed. Keep playing!':'Mode selected. Click Start game when you are ready.';
+    draw();
   }
   document.getElementById('ai-mode').addEventListener('click',()=>setMode('ai'));
   document.getElementById('duel-mode').addEventListener('click',()=>setMode('duel'));
-  document.getElementById('start-button').addEventListener('click',resetGame);
+  document.getElementById('start-button').addEventListener('click',startGame);
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase();
-    if(['arrowup','arrowdown',' '].includes(key)) e.preventDefault();
+    if(['arrowup','arrowdown',' '].includes(key))e.preventDefault();
     keys.add(key);
-    if(key===' '){ if(!running&&!finished){resetGame();return;} if(!finished){paused=!paused;status.textContent=paused?'Paused. Press Space to resume.':'Game resumed!';lastTime=performance.now();draw();} }
+    if(key===' '&&running&&!finished){paused=!paused;status.textContent=paused?'Paused. Press Space to resume.':'Game resumed!';lastTime=performance.now();draw();}
   });
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur',()=>keys.clear());
 
-  function update(dt) {
+  function update(dt){
     if(!running||paused||finished)return;
     const moveLeft=(keys.has('w')?-1:0)+(keys.has('s')?1:0);
-    left.y=Math.max(12,Math.min(H-paddle.h-12,left.y+moveLeft*paddle.speed*dt));
+    left.y=clamp(left.y+moveLeft*paddle.speed*dt,12,H-paddle.h-12);
     if(mode==='duel'){
       const moveRight=(keys.has('arrowup')?-1:0)+(keys.has('arrowdown')?1:0);
-      right.y=Math.max(12,Math.min(H-paddle.h-12,right.y+moveRight*paddle.speed*dt));
-    } else {
-      const target=ball.vx>0?ball.y-paddle.h/2:right.y;
-      const delta=target-right.y;
-      right.y+=Math.sign(delta)*Math.min(Math.abs(delta),paddle.speed*.74*dt);
-      right.y=Math.max(12,Math.min(H-paddle.h-12,right.y));
+      right.y=clamp(right.y+moveRight*paddle.speed*dt,12,H-paddle.h-12);
+    }else{
+      // AI reacts to the live ball position and has a speed limit, so it can be beaten.
+      const target=ball.y-paddle.h/2,delta=target-right.y;
+      right.y+=Math.sign(delta)*Math.min(Math.abs(delta),paddle.speed*.78*dt);
+      right.y=clamp(right.y,12,H-paddle.h-12);
     }
     ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
     if(ball.y-ball.r<8){ball.y=8+ball.r;ball.vy=Math.abs(ball.vy);}
-    if(ball.y+ball.r>H-8){ball.y=H-8-ball.r;ball.vy=-Math.abs(ball.vy);}
-    const hit=(p,dir)=>ball.x+ball.r>=p.x&&ball.x-ball.r<=p.x+paddle.w&&ball.y+ball.r>=p.y&&ball.y-ball.r<=p.y+paddle.h;
-    if(ball.vx<0&&hit(left,-1)){ball.x=left.x+paddle.w+ball.r;bounce(left,1);}
-    if(ball.vx>0&&hit(right,1)){ball.x=right.x-ball.r;bounce(right,-1);}
-    if(ball.x<0){right.score++;rightScore.textContent=right.score;point(1);}
-    if(ball.x>W){left.score++;leftScore.textContent=left.score;point(-1);}
+    else if(ball.y+ball.r>H-8){ball.y=H-8-ball.r;ball.vy=-Math.abs(ball.vy);}
+    // Paddle collision changes the ball's outgoing angle based on where it hits.
+    if(ball.vx<0&&ball.x-ball.r<=left.x+paddle.w&&ball.x+ball.r>=left.x&&ball.y+ball.r>=left.y&&ball.y-ball.r<=left.y+paddle.h){
+      ball.x=left.x+paddle.w+ball.r;bounce(left,1);
+    }
+    if(ball.vx>0&&ball.x+ball.r>=right.x&&ball.x-ball.r<=right.x+paddle.w&&ball.y+ball.r>=right.y&&ball.y-ball.r<=right.y+paddle.h){
+      ball.x=right.x-ball.r;bounce(right,-1);
+    }
+    if(ball.x+ball.r<0){right.score++;rightScore.textContent=right.score;point(1);}
+    else if(ball.x-ball.r>W){left.score++;leftScore.textContent=left.score;point(-1);}
   }
   function bounce(p,direction){
-    const offset=(ball.y-(p.y+paddle.h/2))/(paddle.h/2);
-    const angle=offset*.9; ball.speed=Math.min(ball.speed+22,700);
+    const offset=clamp((ball.y-(p.y+paddle.h/2))/(paddle.h/2),-1,1);
+    const angle=offset*1.05;ball.speed=Math.min(ball.speed+22,700);
     ball.vx=Math.cos(angle)*ball.speed*direction;ball.vy=Math.sin(angle)*ball.speed;
   }
   function point(direction){
-    if(left.score>=7||right.score>=7){finished=true;running=false;status.textContent=left.score>=7?'Player 1 wins the Lava League!':'A new lava champion has emerged!';return;}
+    if(left.score>=7||right.score>=7){finished=true;running=false;status.textContent=left.score>=7?'Player 1 wins the Lava League!':mode==='ai'?'The AI wins this round!':'Player 2 wins the Lava League!';return;}
     status.textContent=direction===1?'Point for the right side!':'Point for Player 1!';resetBall(direction);
   }
   function frame(now){const dt=Math.min((now-lastTime)/1000,.033);lastTime=now;update(dt);draw();requestAnimationFrame(frame);}
-  draw();requestAnimationFrame(frame);
+  // Render the visible court immediately, but wait for the player to click Start game.
+  draw();lastTime=performance.now();requestAnimationFrame(frame);
 })();
 </script>
 </body>
